@@ -1,11 +1,14 @@
 # VAR2.ai Skills
 
-Agent skills for the **VAR2.ai MCP server** — generate and edit **images,
-videos, music, and 3D models** from your AI coding agent.
+Create **images, videos, music, voice-overs, motion graphics, and 3D models**
+with [VAR2.ai](https://www.var2.ai) from your AI assistant. This plugin bundles
+the VAR2 MCP connector with skills that pick the right model, upload your
+files, estimate cost before paid work, and stitch results into a finished
+video. Results render inline in the conversation.
 
-These are Markdown-based skills compatible with Claude Code and any agent that
-loads `~/.<agent>/skills/<name>/SKILL.md`. VAR2 is delivered as an **MCP
-server** (no CLI to install).
+It installs as a plugin in Claude (Claude Code and Cowork), Codex, Cursor and
+Grok Bot, and the skills also work in any agent that loads
+`~/.<agent>/skills/<name>/SKILL.md`.
 
 ## Quick start
 
@@ -34,6 +37,7 @@ Full instructions: [`INSTALL.md`](INSTALL.md). Agents: see
 | `var2-routing` | Fast dispatch rules — which var2 tool to call when a prompt could map to several (upload vs. generate, create vs. status, music vs. TTS). |
 | `ai-music-video-maker` | End-to-end music video: Suno song → consistent on-model singer → lip-synced per-section clips (`pruna-avatar`) → one stitched final cut. |
 | `creative-orchestrator` | Decomposes an open-ended creative brief into a custom multi-step VAR2 pipeline (character sheets, storyboards, approval gates) and executes it. |
+| `video-ad-craft` | Creative direction for ads and social clips: brief, hook-first structure, on-screen words and voice-over, brand kits, music, motion, a review checklist — mapped to the VAR2 tool that makes each part. |
 | `prompt-effects` | Writes Seedance prompts that draw graphic effects into a clip or an edit (neon outline, doodles, word behind, stripes, comic dots, scrapbook, sunburst, beat flash, photo card), fitted to the subject and only for genres they suit. |
 
 ## What's covered
@@ -57,7 +61,7 @@ Full instructions: [`INSTALL.md`](INSTALL.md). Agents: see
 
 Model IDs, capabilities, and pricing are always read live from
 `var2_list_models`; the reference docs under
-[`var2-generate/references/`](var2-generate/references/) are selection
+[`skills/var2-generate/references/`](skills/var2-generate/references/) are selection
 guidance.
 
 ## Distribution
@@ -66,9 +70,30 @@ guidance.
   `/plugin marketplace add var2-ai/skills` then `/plugin install var2@var2`.
   The plugin bundles the VAR2 MCP server config, so the connector and the
   skills install together; a browser opens once for the OAuth sign-in.
+- **Cursor / Grok Bot:** `.cursor-plugin/plugin.json` (skills + `mcp.json`).
+- **Codex / ChatGPT:** `.codex-plugin/plugin.json` (skills + `.mcp.json`;
+  `.app.json` links the approved ChatGPT app once it is listed).
 - `npx skills add var2-ai/skills` (cross-agent, skills only — connect the MCP
   server separately, see `INSTALL.md`)
 - `./setup` script (clone + symlink, skills only)
+
+## What this plugin runs, sends and fetches
+
+- **No code runs on your machine.** The plugin is Markdown skills plus a
+  connector entry; it has no hooks, scripts or local servers. (`setup` and
+  `scripts/validate_skills.py` in this repo are optional developer tools that
+  nothing runs automatically.)
+- **One connector:** `https://www.var2.ai/api/mcp` (declared in `.mcp.json` /
+  `mcp.json`). You sign in to your VAR2 account once with OAuth; no API key is
+  stored in the plugin. You can revoke access any time in VAR2 → Settings →
+  Developers.
+- **What goes to VAR2:** the prompts, settings and files you ask the assistant
+  to use for a generation, and the ids of earlier results. The connector does
+  not read your chat history, memory or other files.
+- **Credits:** generations use Credits from your VAR2 account. The tools quote
+  the cost before paid work and refund Credits when a generation fails.
+- **Privacy & terms:** https://www.var2.ai/privacy-policy-terms-of-use ·
+  **Support:** support@var2.ai
 
 ## License
 

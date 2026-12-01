@@ -5,7 +5,7 @@ Thanks for improving the VAR2 skills package.
 ## Principles
 
 - Write from the **MCP consumer's** perspective only. Never add VAR2 internals
-  (implementation, edge functions, DB, env vars). See [`CLAUDE.md`](CLAUDE.md).
+  (implementation, edge functions, DB, env vars). See [`.claude/CLAUDE.md`](.claude/CLAUDE.md).
 - Keep model data **selection-focused**. Exact IDs/pricing/capabilities come
   from `var2_list_models` at runtime — don't turn the catalog into a brittle
   mirror.
@@ -15,7 +15,7 @@ Thanks for improving the VAR2 skills package.
 ## Making a change
 
 1. Edit the skill's `SKILL.md` and/or its `references/*.md` (skills live at
-   `var2-generate/` and under `skills/`).
+   each folder under `skills/`).
 2. If you add a reference file, link it from that skill's `SKILL.md` (CI fails
    on orphans and on dead links).
 3. **Bump the version** everywhere (CI enforces they match):

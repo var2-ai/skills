@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".github", ".claude-plugin", "scripts", "node_modules"}
+SKIP_DIRS = {".git", ".github", ".claude-plugin", ".cursor-plugin", ".codex-plugin", "assets", "scripts", "node_modules"}
 errors: list[str] = []
 
 
@@ -191,6 +191,29 @@ def main() -> int:
                     err(f"{label}: skill folder {missing!r} not listed")
                 for ghost in sorted(listed - actual):
                     err(f"{label}: lists {ghost!r} which has no SKILL.md")
+
+    # other hosts' manifests: same version, same connector, files present
+    for rel in (".cursor-plugin/plugin.json", ".codex-plugin/plugin.json"):
+        path = ROOT / rel
+        if not path.is_file():
+            err(f"{rel}: missing")
+            continue
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError) as e:
+            err(f"{rel}: unreadable JSON ({e})")
+            continue
+        if data.get("version") != version:
+            err(f"{rel} version {data.get('version')!r} != VERSION {version!r}")
+        if data.get("name") != "var2":
+            err(f"{rel} name must be 'var2'")
+    mcp_files = [ROOT / ".mcp.json", ROOT / "mcp.json"]
+    if not all(p.is_file() for p in mcp_files):
+        err(".mcp.json and mcp.json must both exist")
+    elif json.loads(mcp_files[0].read_text()) != json.loads(mcp_files[1].read_text()):
+        err(".mcp.json and mcp.json differ — keep the connector identical for every host")
+    if not (ROOT / "assets" / "logo.png").is_file():
+        err("assets/logo.png missing")
 
     if errors:
         print(f"FAIL — {len(errors)} problem(s):")

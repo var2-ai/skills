@@ -26,10 +26,14 @@ no VAR2 internals** here, and there must never be.
 ## Layout
 
 ```
-var2-generate/SKILL.md            # the core skill entrypoint (frontmatter required)
-var2-generate/references/*.md     # supporting docs, all linked from SKILL.md
-skills/<name>/SKILL.md            # additional skills (routing, music video, orchestrator)
-.claude-plugin/                   # Claude Code plugin + marketplace manifests
+skills/var2-generate/SKILL.md     # the core skill entrypoint (frontmatter required)
+skills/var2-generate/references/  # supporting docs, all linked from SKILL.md
+skills/<name>/SKILL.md            # additional skills (routing, music video, orchestrator, ad craft)
+.claude-plugin/                   # Claude plugin + marketplace manifests
+.cursor-plugin/plugin.json        # Cursor / Grok Bot manifest (uses mcp.json)
+.codex-plugin/plugin.json         # Codex / ChatGPT manifest (uses .mcp.json, .app.json)
+.mcp.json, mcp.json               # the one remote connector; must stay identical
+assets/logo.png                   # listing icon
 VERSION                           # single source of truth for the version
 setup                             # clone+symlink installer
 scripts/validate_skills.py        # the CI checks, runnable locally
@@ -44,6 +48,9 @@ scripts/validate_skills.py        # the CI checks, runnable locally
 - every `SKILL.md` frontmatter `version` (all skills share the package version)
 - `.claude-plugin/plugin.json` `version`
 - `.claude-plugin/marketplace.json` `plugins[0].version`
+- `.cursor-plugin/plugin.json` and `.codex-plugin/plugin.json` `version`
+- the `routing` skill body mirrors the server's routing instructions; refresh
+  it from the server rather than editing rules here
 
 ## Frontmatter contract (CI-enforced)
 

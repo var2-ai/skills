@@ -1,0 +1,35 @@
+{
+  "name": "var2",
+  "displayName": "VAR2.ai",
+  "version": "0.5.0",
+  "description": "Create images, videos, music, voice-overs, motion graphics and 3D models with VAR2.ai — plus the skills that pick the right model, upload your files, estimate cost, and stitch results into a finished video.",
+  "author": {
+    "name": "VAR2.ai",
+    "email": "support@var2.ai",
+    "url": "https://www.var2.ai"
+  },
+  "homepage": "https://www.var2.ai/mcp",
+  "repository": "https://github.com/var2-ai/skills",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "var2",
+    "image-generation",
+    "video-generation",
+    "motion-graphics",
+    "music",
+    "voice-over",
+    "3d",
+    "creative"
+  ],
+  "category": "integrations",
+  "tags": [
+    "var2",
+    "video",
+    "images",
+    "design",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

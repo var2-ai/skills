@@ -1,0 +1,49 @@
+{
+  "name": "var2",
+  "version": "0.5.0",
+  "description": "Create images, videos, music, voice-overs, motion graphics and 3D models with VAR2.ai — plus the skills that pick the right model, upload your files, estimate cost, and stitch results into a finished video.",
+  "author": {
+    "name": "VAR2.ai",
+    "email": "support@var2.ai",
+    "url": "https://www.var2.ai"
+  },
+  "homepage": "https://www.var2.ai/mcp",
+  "repository": "https://github.com/var2-ai/skills",
+  "license": "MIT",
+  "keywords": [
+    "var2",
+    "image-generation",
+    "video-generation",
+    "motion-graphics",
+    "music",
+    "voice-over",
+    "3d",
+    "creative"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "VAR2.ai",
+    "shortDescription": "Create images, video and music",
+    "longDescription": "VAR2.ai is a creative studio for images, video, music, voice-overs, motion graphics and 3D. Connect your VAR2 account and ask in plain language: results appear right in the conversation with share and download links.\nIncluded skills:\nVAR2 Generate: pick the right model, set its options, upload your files, check cost, and get results.\nCreative Orchestrator: turn an idea into a multi-step plan (image, then video, voice-over and music) and run it.\nVideo & Ad Craft: hook-first structure, on-screen words, brand colors and a review checklist for ads and social clips.\nAI Music Video Maker: song, consistent singer, one clip per section, stitched to the music.\nPrompt Effects: recipes for graphic effects drawn into a video clip.\nVAR2 Routing: picks the right VAR2 tool for each request.\n\nRequirements: a VAR2.ai account. Generations use Credits from your VAR2 account; the tools tell you the cost before paid work.",
+    "developerName": "VAR2.ai",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://www.var2.ai",
+    "privacyPolicyURL": "https://www.var2.ai/privacy-policy-terms-of-use",
+    "termsOfServiceURL": "https://www.var2.ai/privacy-policy-terms-of-use",
+    "supportURL": "https://www.var2.ai/mcp",
+    "defaultPrompt": [
+      "Make a 9:16 product video of my sneaker on a rooftop",
+      "Turn this photo into a 5-second cinematic clip",
+      "Write and produce a 30-second jingle for my bakery"
+    ],
+    "brandColor": "#5C4EB2",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

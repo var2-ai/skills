@@ -1,21 +1,22 @@
 ---
-version: 0.4.2
+version: 0.5.0
 name: var2-generate
 description: >-
-  Generate and edit images, videos, music, voice-overs, and 3D models with
-  VAR2.ai through the VAR2 MCP server. Use when the user wants to create or
-  edit an image, make a video (text/image/reference/video-to-video, or a
-  lip-synced talking head), compose music, generate TTS narration or dialog,
-  browse voices, turn an image into a 3D mesh, upscale an image or remove a
-  background, upload a local/attached file as generation input, trim or split
-  audio, stitch clips and images into one video (with captions), keep a
-  character consistent across generations, or estimate token cost before
+  Generate and edit images, videos, music, voice-overs, motion graphics, and
+  3D models with VAR2.ai through the VAR2 MCP server. Use when the user wants
+  to create or edit an image, make a video (text/image/reference/video-to-video,
+  or a lip-synced talking head), swap or restyle something inside an existing
+  clip, add effects or kinetic text to a video, compose music, generate a
+  voice-over or change a voice, turn an image into a 3D mesh, upscale an image
+  or remove a background, upload a local/attached file as generation input,
+  trim or split audio, stitch clips into one video (with captions), keep a
+  character consistent, use the user's brand kit, or estimate cost before
   generating — especially with Hebrew or Arabic on-image text. NOT for
   installing software, training face/identity models, building
   marketing-campaign automation, or generating media without the VAR2 MCP
   server configured (see INSTALL_FOR_AGENTS.md first).
 argument-hint: "[what to create — e.g. 'a cinematic 9:16 video of a fox in snow']"
-allowed-tools: mcp__var2__var2_list_models, mcp__var2__var2_estimate_cost, mcp__var2__var2_create_image, mcp__var2__var2_get_image_result, mcp__var2__var2_modify_image, mcp__var2__var2_create_video, mcp__var2__var2_get_video_result, mcp__var2__var2_create_audio, mcp__var2__var2_get_audio_result, mcp__var2__var2_create_dialog, mcp__var2__var2_get_dialog_result, mcp__var2__var2_get_voice_list, mcp__var2__var2_create_3d, mcp__var2__var2_get_3d_result, mcp__var2__var2_upload_asset, mcp__var2__var2_request_upload, mcp__var2__var2_confirm_upload, mcp__var2__var2_trim_audio, mcp__var2__var2_join_videos, mcp__var2__var2_check_join_status, mcp__var2__var2_render_timeline, mcp__var2__var2_save_character, mcp__var2__var2_get_character, mcp__var2__var2_get_results
+allowed-tools: mcp__var2__var2_list_models, mcp__var2__var2_estimate_cost, mcp__var2__var2_create_image, mcp__var2__var2_get_image_result, mcp__var2__var2_modify_image, mcp__var2__var2_create_video, mcp__var2__var2_get_video_result, mcp__var2__var2_create_audio, mcp__var2__var2_get_audio_result, mcp__var2__var2_create_dialog, mcp__var2__var2_get_dialog_result, mcp__var2__var2_get_voice_list, mcp__var2__var2_create_3d, mcp__var2__var2_get_3d_result, mcp__var2__var2_upload_asset, mcp__var2__var2_request_upload, mcp__var2__var2_confirm_upload, mcp__var2__var2_trim_audio, mcp__var2__var2_join_videos, mcp__var2__var2_check_join_status, mcp__var2__var2_render_timeline, mcp__var2__var2_save_character, mcp__var2__var2_get_character, mcp__var2__var2_get_results, mcp__var2__var2_magic_replace, mcp__var2__var2_magic_edit, mcp__var2__var2_video_effect, mcp__var2__var2_video_look, mcp__var2__var2_effect_recipes, mcp__var2__var2_extract_video_endpoints, mcp__var2__var2_record_voice, mcp__var2__var2_voice_to_voice, mcp__var2__var2_list_brand_kits, mcp__var2__var2_motion_catalog, mcp__var2__var2_motion_plan, mcp__var2__var2_motion_build, mcp__var2__var2_create_motion_graphics, mcp__var2__var2_preview_motion_graphics, mcp__var2__var2_save_motion_graphics, mcp__var2__var2_read_motion_graphics, mcp__var2__var2_update_motion_graphics
 ---
 
 # VAR2 Generate
@@ -251,6 +252,46 @@ Default `render: false` saves an editable project for the user's GUI editor;
   `var2_get_character` fetches the sheet — call it first, never regenerate the
   character from a text prompt. Call it with no `name` to list saved sheets.
 - See `references/characters.md` for the full character-sheet workflow.
+
+## Workflow — edit an existing clip, effects, voice, brand
+
+These tools appear when they are enabled for the account; skip any that are
+not in your tool list.
+
+- **Swap or restyle inside an existing video** — `var2_magic_replace`:
+  `mode: "swap"` replaces one named thing (a product, an outfit, a person) with
+  the reference image and keeps everything else; `"transfer"` keeps only the
+  motion and camera and rebuilds the cast and place; `"restyle"` re-renders the
+  look from a preset (anime, claymation, noir…). Not sure what is in the clip
+  or what it costs? `analyze_only: true` first (free).
+- **Graphics inside a talking-head clip** — `var2_video_effect` (a title behind
+  the person, cards orbiting the head, magazine cover, viewfinder zoom). Several
+  effects on one clip go in ONE call with `sequence`. If it answers `preparing`,
+  tell the user and call again only after their next message.
+  `var2_video_look` first when graphics should sit where the speaker looks.
+- **A graphic the video model draws itself** (neon outline on the beat,
+  doodles, a word behind the subject) — `var2_effect_recipes` (free) for the
+  prompt recipe, then `var2_create_video`.
+- **Cut the user's own photos / clips to a song or a voice-over** —
+  `var2_magic_edit` (free) returns a timeline; render it with
+  `var2_render_timeline` once the user approves.
+- **Change a voice** — no recording yet: `var2_record_voice` opens a recorder in
+  the chat; then `var2_voice_to_voice` with the recording URL, a `voice_id`
+  from `var2_get_voice_list`, and the length in seconds. Only convert a voice
+  the user owns or has permission to use.
+- **Brand** — "my brand" / "our colors": `var2_list_brand_kits` first; pass
+  `brand_kit_id` to motion graphics and put the kit's colors in image and video
+  prompts.
+- **Motion graphics** (kinetic type, titles, lower thirds, stat counters, launch
+  videos — exact, editable text drawn by code): `var2_motion_catalog` first;
+  plan with the user via `var2_motion_plan`, build the approved plan with
+  `var2_motion_build`; or `var2_create_motion_graphics` for a template /
+  composition, `var2_preview_motion_graphics` to check it (free) and
+  `var2_save_motion_graphics` to save and render. Edit a saved piece with
+  `var2_read_motion_graphics` → `var2_update_motion_graphics`. Never ask a video
+  model to render readable text.
+- **Chain shots on a shared frame** — `var2_extract_video_endpoints` returns
+  the real first and last frames of a finished video as images.
 
 ## Showing results
 
