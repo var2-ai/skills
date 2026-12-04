@@ -1,34 +1,37 @@
 {
   "name": "var2",
-  "version": "0.4.2",
-  "description": "VAR2.ai skills — generate and edit images, videos, music, voice-overs, and 3D models through the VAR2 MCP server, plus routing, music-video, and creative-pipeline orchestration.",
+  "displayName": "VAR2.ai",
+  "version": "0.5.0",
+  "description": "Create images, videos, music, voice-overs, motion graphics and 3D models with VAR2.ai — plus the skills that pick the right model, upload your files, estimate cost, and stitch results into a finished video.",
   "author": {
     "name": "VAR2.ai",
+    "email": "support@var2.ai",
     "url": "https://www.var2.ai"
   },
-  "homepage": "https://github.com/var2-ai/skills",
+  "homepage": "https://www.var2.ai/mcp",
   "repository": "https://github.com/var2-ai/skills",
   "license": "MIT",
   "keywords": [
     "var2",
-    "mcp",
     "image-generation",
     "video-generation",
-    "music-generation",
-    "tts",
-    "3d"
+    "motion-graphics",
+    "music",
+    "voice-over",
+    "3d",
+    "creative"
   ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://www.var2.ai/mcp",
+  "supportUrl": "https://www.var2.ai/mcp",
+  "privacyPolicyUrl": "https://www.var2.ai/privacy-policy-terms-of-use",
+  "termsOfServiceUrl": "https://www.var2.ai/privacy-policy-terms-of-use",
   "skills": [
-    "./var2-generate",
+    "./skills/var2-generate",
     "./skills/var2-routing",
-    "./skills/ai-music-video-maker",
     "./skills/creative-orchestrator",
+    "./skills/video-ad-craft",
+    "./skills/ai-music-video-maker",
     "./skills/prompt-effects"
-  ],
-  "mcpServers": {
-    "var2": {
-      "type": "http",
-      "url": "https://www.var2.ai/api/mcp"
-    }
-  }
+  ]
 }

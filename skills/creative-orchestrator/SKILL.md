@@ -1,6 +1,6 @@
 ---
 name: creative-orchestrator
-version: 0.4.2
+version: 0.5.0
 description: >-
   Decompose any creative idea into a multi-step VAR2.ai MCP pipeline and
   execute it end-to-end. Use when the user has a creative goal that involves
@@ -14,7 +14,7 @@ description: >-
   quick generation with no chaining (use var2-generate directly), and not
   without the VAR2 MCP server connected.
 argument-hint: "[creative brief — e.g. 'a cinematic 9:16 ad for my coffee brand']"
-allowed-tools: mcp__var2__var2_magic_edit, mcp__var2__var2_motion_catalog, mcp__var2__var2_list_models, mcp__var2__var2_estimate_cost, mcp__var2__var2_create_image, mcp__var2__var2_get_image_result, mcp__var2__var2_modify_image, mcp__var2__var2_create_video, mcp__var2__var2_get_video_result, mcp__var2__var2_create_audio, mcp__var2__var2_get_audio_result, mcp__var2__var2_create_dialog, mcp__var2__var2_get_dialog_result, mcp__var2__var2_get_voice_list, mcp__var2__var2_create_3d, mcp__var2__var2_get_3d_result, mcp__var2__var2_upload_asset, mcp__var2__var2_request_upload, mcp__var2__var2_confirm_upload, mcp__var2__var2_trim_audio, mcp__var2__var2_join_videos, mcp__var2__var2_check_join_status, mcp__var2__var2_render_timeline, mcp__var2__var2_save_character, mcp__var2__var2_get_character, mcp__var2__var2_get_results
+allowed-tools: mcp__var2__var2_magic_edit, mcp__var2__var2_motion_catalog, mcp__var2__var2_list_models, mcp__var2__var2_estimate_cost, mcp__var2__var2_create_image, mcp__var2__var2_get_image_result, mcp__var2__var2_modify_image, mcp__var2__var2_create_video, mcp__var2__var2_get_video_result, mcp__var2__var2_create_audio, mcp__var2__var2_get_audio_result, mcp__var2__var2_create_dialog, mcp__var2__var2_get_dialog_result, mcp__var2__var2_get_voice_list, mcp__var2__var2_create_3d, mcp__var2__var2_get_3d_result, mcp__var2__var2_upload_asset, mcp__var2__var2_request_upload, mcp__var2__var2_confirm_upload, mcp__var2__var2_trim_audio, mcp__var2__var2_join_videos, mcp__var2__var2_check_join_status, mcp__var2__var2_render_timeline, mcp__var2__var2_save_character, mcp__var2__var2_get_character, mcp__var2__var2_get_results, mcp__var2__var2_magic_replace, mcp__var2__var2_video_effect, mcp__var2__var2_video_look, mcp__var2__var2_effect_recipes, mcp__var2__var2_extract_video_endpoints, mcp__var2__var2_record_voice, mcp__var2__var2_voice_to_voice, mcp__var2__var2_list_brand_kits, mcp__var2__var2_motion_plan, mcp__var2__var2_motion_build, mcp__var2__var2_create_motion_graphics, mcp__var2__var2_preview_motion_graphics, mcp__var2__var2_save_motion_graphics, mcp__var2__var2_read_motion_graphics, mcp__var2__var2_update_motion_graphics
 ---
 
 # VAR2 Creative Orchestrator

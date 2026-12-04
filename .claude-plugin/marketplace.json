@@ -11,30 +11,34 @@
     {
       "name": "var2",
       "source": "./",
-      "version": "0.4.2",
-      "description": "Generate and edit images, videos, music, voice-overs, and 3D models through the VAR2 MCP server — model selection, uploads, cost estimation, polling, stitching, and Hebrew/Arabic text guidance.",
+      "version": "0.5.0",
+      "description": "Create images, videos, music, voice-overs, motion graphics and 3D models with VAR2.ai — plus the skills that pick the right model, upload your files, estimate cost, and stitch results into a finished video.",
       "author": {
         "name": "VAR2.ai",
+        "email": "support@var2.ai",
         "url": "https://www.var2.ai"
       },
       "license": "MIT",
       "category": "media",
       "keywords": [
         "var2",
-        "mcp",
         "image-generation",
         "video-generation",
-        "music-generation",
-        "tts",
-        "3d"
+        "motion-graphics",
+        "music",
+        "voice-over",
+        "3d",
+        "creative"
       ],
       "skills": [
-        "./var2-generate",
+        "./skills/var2-generate",
         "./skills/var2-routing",
-        "./skills/ai-music-video-maker",
         "./skills/creative-orchestrator",
+        "./skills/video-ad-craft",
+        "./skills/ai-music-video-maker",
         "./skills/prompt-effects"
-      ]
+      ],
+      "homepage": "https://www.var2.ai/mcp"
     }
   ]
 }
