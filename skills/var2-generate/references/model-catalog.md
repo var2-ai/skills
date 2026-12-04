@@ -52,7 +52,6 @@ Duration, resolution, and aspect support are **model-specific** — check
 | `kling` | Kling 2.6 — fixed 5s/10s tiers (`duration` as STRING `"5"`/`"10"`), 1:1/16:9/9:16, optional sound. No end frame. |
 | `kling-3` | **Multi-shot narratives** (`multi_shots: true` + `shots[]`), first/last frame, subject refs via `kling_elements` (named subjects, 2+ images each). Per-second std/pro pricing. |
 | `kling-motion-control` | Motion transfer: drive a still image's subject with a reference motion video. Up to 30s in 10s tiers. |
-| `sora-2` | OpenAI aesthetic; frame-count tiers; portrait/landscape. |
 | `grok-imagine` | Stylised social shorts, 6/10s (STRING), 480p/720p, modes normal/fun/spicy. |
 | `grok-imagine-video-1-5` | Image-to-video only, fine duration control (3–15s slider), widest aspect support (follows the input image). No sound. |
 

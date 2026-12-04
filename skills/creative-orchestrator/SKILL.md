@@ -1,6 +1,6 @@
 ---
 name: creative-orchestrator
-version: 0.5.0
+version: 0.5.1
 description: >-
   Decompose any creative idea into a multi-step VAR2.ai MCP pipeline and
   execute it end-to-end. Use when the user has a creative goal that involves
@@ -158,7 +158,7 @@ See `references/pitfalls.md` ("image-to-video vs reference-to-video") for the fu
 
 ### When a shot exceeds the model's max duration — split into segments
 
-Every video model has a duration ceiling — check `var2_list_models` for current limits (as of writing: `seedance-2` 15s; `kling` 2.6 fixed `"5"`/`"10"`; `kling-3` 5–15s total; `grok-imagine` `"6"`/`"10"`; `grok-imagine-video-1-5` 3–15s; `veo-3.1` ~8s; `ltx-2.3`/`wan-2.7` per-second; `sora-2` 10/15-frame tiers).
+Every video model has a duration ceiling — check `var2_list_models` for current limits (as of writing: `seedance-2` 15s; `kling` 2.6 fixed `"5"`/`"10"`; `kling-3` 5–15s total; `grok-imagine` `"6"`/`"10"`; `grok-imagine-video-1-5` 3–15s; `veo-3.1` ~8s; `ltx-2.3`/`wan-2.7` per-second).
 
 When the user asks for a single continuous shot longer than the model supports, **split it into back-to-back segments chained through a shared handoff frame**:
 
@@ -300,7 +300,7 @@ When the user supplies a local/attached file ("this photo of me", "my logo"), VA
 - `kling-3` — multi-shot narratives (`multi_shots` + `shots[]`), subject refs via `kling_elements`, first/last frame.
 - `pruna-avatar` — talking head / lip-sync (`type: audio-to-video`, portrait + audio ≤60s); the cheapest per-second video. Pairs with `var2_create_dialog`.
 - `wan-2.7` — proper video-to-video editing (`video_url`); `ltx-retake` — replace a 1–10s segment of an existing clip; `kling-motion-control` — motion transfer from a reference video.
-- `sora-2` — OpenAI aesthetic; `grok-imagine` — stylised social shorts.
+- `grok-imagine` — stylised social shorts.
 - Types: `text-to-video` (default), `image-to-video` (`first_frame_url`), `reference-to-video` (`reference_image_urls`; veo: `reference_images`), `video-to-video` (`video_url`), `audio-to-video` (pruna-avatar).
 
 **`var2_create_audio`** — `suno` only. One call returns 2 variations. Hebrew lyrics are unreliable — go English or instrumental (custom mode + niqqud if the user insists). Types: `create-music` (default), `extend-music`, `replace-music-section`.

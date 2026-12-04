@@ -91,7 +91,7 @@ Validation rejects the wrong type. When unsure, `var2_list_models` confirms.
 
 ## Aspect ratios vary by family
 
-- `veo-3.1`, `sora-2` → `"portrait"` or `"landscape"`
+- `veo-3.1` → `"portrait"` or `"landscape"`
 - `kling*`, `grok-imagine` → `"1:1"`, `"16:9"`, `"9:16"`
 
 ## Upscale before videoing a generated image
