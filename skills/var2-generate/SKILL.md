@@ -1,5 +1,5 @@
 ---
-version: 0.5.0
+version: 0.5.1
 name: var2-generate
 description: >-
   Generate and edit images, videos, music, voice-overs, motion graphics, and

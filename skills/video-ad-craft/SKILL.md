@@ -1,6 +1,6 @@
 ---
 name: video-ad-craft
-version: 0.5.0
+version: 0.5.1
 description: >-
   Creative direction for ads and short videos made with VAR2 — brief,
   hook-first structure, on-screen words and voice-over, brand kits (colors,

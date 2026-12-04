@@ -1,6 +1,6 @@
 ---
 name: var2-routing
-version: 0.5.0
+version: 0.5.1
 description: >-
   Dispatch rules for the VAR2 MCP server — which var2 tool to call for image /
   video / audio / voice / 3D / motion graphics / upload / stitch / status
@@ -201,7 +201,7 @@ Where the storage URL comes from: **every create_*/upload_asset/get_*_result too
 
 ## Other shortcuts
 
-- Cost-sensitive request ("how much", "what would 4 sora-2 videos cost"): `var2_estimate_cost` before the create_* call.
+- Cost-sensitive request ("how much", "what would 4 veo-3.1 videos cost"): `var2_estimate_cost` before the create_* call.
 - Storyboard / multi-frame / consistent character: chain N `var2_create_image` calls — frame 1 text-to-image, frames 2..N image-to-image with `image_url` = the storage URL from the previous frame's response and `image_refs` for character lock.
 - **Music video from a full song** (song → scenes → clips → master audio): (1) `var2_trim_audio` with `segments=[{start_seconds,end_seconds},…]` splits the song into scene-length pieces in ONE call; (2) per scene, `var2_create_video` (image-to-video, or pruna-avatar with the scene's segment as `audio_url` — pruna caps audio at 60s, which is exactly what the trim is for); (3) `var2_join_videos` with the clips as segments and the FULL original song as `background_audio_url` (master audio). Trim durations = your join `duration_seconds` values — you already know every number.
 
@@ -222,12 +222,12 @@ When the ask is a COMMERCIAL, JINGLE, MUSIC VIDEO, or any multi-segment video, s
 
 ## Per-model gotchas (video)
 
-**Audio/sound**: veo-3.1 and sora-2 generate audio with the video; kling / kling-3 add it with `sound: true`; seedance-2 / seedance-2.5 / seedance-2-mini, wan-3 / wan-3-prime and magi-2 generate a synced soundtrack by default (`generate_audio`, default true — pass `generate_audio: false` for a silent clip); ltx-2.3, minimax-h3 and kling-4 always render native audio (no toggle — don't pass `sound`). wan-2.7 and grok-imagine are SILENT — never pass audio/sound settings to them; for silent clips add narration/music afterwards with var2_create_dialog / var2_create_audio + var2_join_videos, and keep sound-design words out of their prompts.
+**Audio/sound**: veo-3.1 generates audio with the video; kling / kling-3 add it with `sound: true`; seedance-2 / seedance-2.5 / seedance-2-mini, wan-3 / wan-3-prime and magi-2 generate a synced soundtrack by default (`generate_audio`, default true — pass `generate_audio: false` for a silent clip); ltx-2.3, minimax-h3 and kling-4 always render native audio (no toggle — don't pass `sound`). wan-2.7 and grok-imagine are SILENT — never pass audio/sound settings to them; for silent clips add narration/music afterwards with var2_create_dialog / var2_create_audio + var2_join_videos, and keep sound-design words out of their prompts.
 
 - kling (2.6): `duration` = "5" | "10" (string), `aspect_ratio` ∈ 1:1 / 16:9 / 9:16, optional `sound` + `negative_prompt`; i2v via `first_frame_url` (single start frame — no end frame; use kling-3 for first→last)
 - kling-3: type=text-to-video or image-to-video; `mode` std | pro, 5–15s via `total_duration` (per-second). Frames: `first_frame_url` (+ optional `last_frame_url`) or `image_urls` = [start] or [start, end]; `kling_elements` = [{name, description, element_input_urls:[2+ imgs]}] for character/subject consistency; `multi_shots` + `shots` for multi-shot
 - grok-imagine: `duration` = "6" | "10" (string), `resolution` 480p | 720p, `mode` normal | fun | spicy. i2v uses singular `reference_image_url`.
-- veo-3.1 / sora-2: `aspect_ratio` portrait | landscape
+- veo-3.1: `aspect_ratio` portrait | landscape
 - ltx*: `duration` in seconds (number, per-second pricing)
 - seedance-2: ≤15s, `mode` pro | fast, `resolution` 480p | 720p | 1080p | 4k (1080p/4k pro mode only)
 - seedance-2.5: ≤30s, `resolution` 480p | 720p — long-form Seedance tier; no first/last-frame params (images go in `reference_image_urls`, up to 30; video/audio refs up to 10 each, ≤30s combined per group). DRAFT: `draft: true` renders a cheap 480p preview (billed as 480p); if the user likes it, upgrade THAT exact video to 1080p with type=draft-upgrade + `draft_generation_id` = the draft's placeholder_id (no prompt/duration — they come from the draft; within 7 days). Suggest draft-first when the user is iterating.

@@ -111,7 +111,7 @@ is `image-to-video` with that URL as `first_frame_url`.
   `reference_image_url`.
 - `grok-imagine-video-1-5`: image-to-video only, `duration` 3–15 (number),
   aspect follows the input image.
-- `veo-3.1` / `sora-2`: `aspect_ratio` = `portrait` | `landscape` (not
+- `veo-3.1`: `aspect_ratio` = `portrait` | `landscape` (not
   ratios).
 - `ltx-2.3`: `duration` in seconds (**number**), per-second pricing,
   `sound` for audio, first+last frame.
